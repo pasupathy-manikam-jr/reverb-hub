@@ -23,7 +23,7 @@ class AddReverbApp extends Command
             return self::FAILURE;
         }
 
-        $path = $this->laravel->environmentFilePath();
+        $path = app()->environmentFilePath();
         $env = file_exists($path) ? file_get_contents($path) : '';
 
         preg_match('/^REVERB_APPS=(.*)$/m', $env, $m);
